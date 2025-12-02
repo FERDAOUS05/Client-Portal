@@ -1,0 +1,26 @@
+.empty-card {
+  border: 1px dashed #e2e8f0;
+  border-radius: 12px;
+  padding: 12px;
+  background: #f8fafc;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #475569;
+}
+
+.icon {
+  font-size: 1.4rem;
+}
+
+.title {
+  margin: 0;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.muted {
+  margin: 2px 0 0;
+  color: #475569;
+}
+

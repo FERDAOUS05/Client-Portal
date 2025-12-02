@@ -1,0 +1,28 @@
+<div class="health-card" [class.loading]="loading">
+  <ng-container *ngIf="!error; else errTpl">
+    <div class="health-head">
+      <div class="dot" [class.ok]="state?.status === 'ok'" [class.degraded]="state?.status === 'degraded'" [class.down]="state?.status === 'down'"></div>
+      <div>
+        <p class="label">Platform health</p>
+        <p class="status" [class]="statusClass()">
+          {{ loading ? 'Checking...' : statusText() }}
+        </p>
+      </div>
+    </div>
+
+    <div class="meta">
+      <span *ngIf="state?.latencyMs">Latency: {{ state?.latencyMs }} ms</span>
+      <span *ngIf="state?.checkedAt">Updated: {{ state?.checkedAt | date: 'shortTime' }}</span>
+    </div>
+  </ng-container>
+
+  <ng-template #errTpl>
+    <app-error-state
+      title="Could not load status"
+      detail="Tap retry to try again."
+      [showRetry]="true"
+      (retry)="retryNow()"
+    ></app-error-state>
+  </ng-template>
+</div>
+

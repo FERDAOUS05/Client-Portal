@@ -1,0 +1,86 @@
+<div class="doc-page">
+  <header class="doc-header">
+    <div>
+      <p class="eyebrow">Secure storage</p>
+      <h1>Upload and download documents</h1>
+    </div>
+  </header>
+
+  <div class="doc-card">
+    <div class="doc-upload">
+      <div class="file-field">
+        <label class="file-label" for="file-input">Choose a file</label>
+        <input
+          id="file-input"
+          type="file"
+          (change)="onFileSelected($event)"
+          [attr.aria-busy]="busy"
+          accept=".pdf,.doc,.docx,.xls,.xlsx,.csv,.png,.jpg,.jpeg"
+        />
+        <p class="file-name" *ngIf="selectedFileName; else noFile">
+          {{ selectedFileName }}
+        </p>
+        <ng-template #noFile>
+          <p class="file-name muted">No file selected</p>
+        </ng-template>
+        <p class="hint">Max size 5 MB • Types: pdf, doc, docx, xls, xlsx, csv, png, jpg</p>
+      </div>
+      <button
+        class="btn btn-accent"
+        type="button"
+        (click)="upload()"
+        [disabled]="busy"
+        aria-label="Upload selected file"
+      >
+        {{ busy ? 'Uploading…' : 'Upload' }}
+      </button>
+    </div>
+
+    <div class="state" *ngIf="error" role="alert" aria-live="assertive">
+      {{ error }}
+    </div>
+    <div class="state success" *ngIf="success" role="status" aria-live="polite">
+      {{ success }}
+    </div>
+  </div>
+
+  <div class="doc-card">
+    <div class="doc-list" *ngIf="(documents$ | async) as docs; else emptyState">
+      <div class="doc-row" *ngFor="let doc of docs; trackBy: trackById">
+        <div class="doc-meta">
+          <p class="doc-name">{{ doc.name }}</p>
+          <p class="doc-sub">
+            {{ doc.type || 'file' }} · {{ prettySize(doc.size) }} ·
+            {{ doc.uploadedAt | date: 'MMM d, yyyy, h:mm a' }}
+          </p>
+        </div>
+        <div class="doc-actions">
+          <button
+            class="pill"
+            type="button"
+            (click)="download(doc)"
+            [attr.aria-label]="'Download ' + doc.name"
+          >
+            Download
+          </button>
+          <button
+            class="pill danger"
+            type="button"
+            (click)="remove(doc)"
+            [disabled]="busy"
+            [attr.aria-label]="'Remove ' + doc.name"
+          >
+            Remove
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <ng-template #emptyState>
+    <div class="state muted" aria-live="polite">
+      No documents yet. Upload a file to get started.
+    </div>
+  </ng-template>
+</div>
+

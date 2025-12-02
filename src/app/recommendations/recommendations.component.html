@@ -1,0 +1,91 @@
+<div class="rec-page">
+  <div class="confetti" *ngIf="celebrate">
+    <span *ngFor="let i of [1,2,3,4,5,6,7,8,9,10]"></span>
+  </div>
+  <header class="rec-header">
+    <div></div>
+    <div class="actions">
+      <select
+        class="select w-full focus:outline-none"
+        [formControl]="filterControl"
+        aria-label="Filter recommendations by category"
+      >
+        <option *ngFor="let c of categories" [value]="c">
+          {{ c === 'all' ? 'All categories' : c }}
+        </option>
+      </select>
+      <button class="btn btn-outline-sky" type="button" (click)="refresh()" aria-label="Refresh recommendations">
+        Refresh
+      </button>
+    </div>
+  </header>
+
+  <div *ngIf="loading" class="state state-loading" aria-live="polite" role="status">
+    <app-loader></app-loader>
+    <span>Loading recommendations...</span>
+  </div>
+  <app-error-state
+    *ngIf="!loading && error"
+    title="Could not load recommendations"
+    [detail]="error"
+    [showRetry]="true"
+    (retry)="refresh()"
+  ></app-error-state>
+
+  <div
+    *ngIf="!loading && !error"
+    class="rec-grid"
+  >
+    <ng-container *ngIf="(filtered$ | async) as items">
+      <app-empty-state
+        *ngIf="items.length === 0"
+        icon="🛈"
+        title="No recommendations yet"
+        description="When new recommendations are available, they will appear here."
+      ></app-empty-state>
+      <article
+        *ngFor="let rec of items"
+        class="rec-card"
+        [class.is-complete]="rec.completed"
+        [class.is-dismissed]="rec.dismissed"
+      >
+        <header class="rec-card__head">
+          <div>
+            <p class="eyebrow">{{ rec.category }}</p>
+            <h2>{{ rec.title }}</h2>
+          </div>
+          <div class="badges">
+            <span class="badge effort-{{ rec.effort }}">Effort: {{ rec.effort }}</span>
+            <span class="badge conf-{{ rec.confidence }}">Confidence: {{ rec.confidence }}</span>
+          </div>
+        </header>
+        <p class="rec-card__summary">{{ rec.summary }}</p>
+        <div class="rec-card__meta">
+          <span class="pill">Impact: {{ impactText(rec) }}</span>
+          <span class="pill" *ngIf="rec.tags?.length">
+            Tags: {{ rec.tags?.join(', ') }}
+          </span>
+        </div>
+        <div class="rec-card__actions">
+          <button
+            type="button"
+            class="btn btn-outline-sky"
+            [disabled]="rec.completed"
+            (click)="markDone(rec)"
+          >
+            {{ rec.completed ? 'Completed' : 'Mark as done' }}
+          </button>
+          <button
+            type="button"
+            class="btn btn-ghost"
+            [disabled]="rec.dismissed"
+            (click)="dismiss(rec)"
+          >
+            {{ rec.dismissed ? 'Dismissed' : 'Dismiss' }}
+          </button>
+        </div>
+      </article>
+    </ng-container>
+  </div>
+</div>
+

@@ -3,7 +3,7 @@
 ### Technology Stack
 
 - **Framework**: Angular 19 with TypeScript (strict mode)
-- **Styling**: TailwindCSS v4 + DaisyUI component library
+- **Styling**: TailwindCSS v3 + DaisyUI component library
 - **API Integration**: OpenAPI Generator for TypeScript Angular
 - **Server-Side Rendering**: Angular Universal SSR
 - **Containerization**: Docker & Docker Compose

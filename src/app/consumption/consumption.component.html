@@ -1,0 +1,60 @@
+<div class="cp-page">
+  <header class="cp-header">
+    <div class="cp-title">
+      <p class="eyebrow">Consumption Prediction</p>
+      <h1>Plan ahead with forecasted energy use</h1>
+      <p class="subtitle" *ngIf="data?.summary?.note">
+        {{ data?.summary?.note }}
+      </p>
+    </div>
+    <button class="btn refresh-btn" type="button" (click)="refresh()">
+      Refresh
+    </button>
+  </header>
+
+  <div *ngIf="loading" class="state state-loading">Loading forecast...</div>
+  <div *ngIf="!loading && error" class="state state-error">{{ error }}</div>
+
+  <div *ngIf="!loading && !error && data" class="cp-content">
+    <div class="cp-summary card">
+      <div class="row">
+        <div class="metric">
+          <p class="label">Horizon</p>
+          <p class="value">{{ data.summary.horizonDays }} days</p>
+        </div>
+        <div class="metric">
+          <p class="label">Avg daily</p>
+          <p class="value">{{ data.summary.avgDailyKwh }} kWh</p>
+        </div>
+        <div class="metric" *ngIf="data.summary.peakDay">
+          <p class="label">Peak day</p>
+          <p class="value">
+            {{ data.summary.peakDay | date: 'MMM d' }} — {{ data.summary.peakKwh }} kWh
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="cp-chart card">
+      <h2>7-day outlook</h2>
+      <div class="bars">
+        <div
+          class="bar"
+          *ngFor="let p of data.points"
+          [style.--h]="p.expectedKwh"
+          [style.--l]="p.lowerKwh"
+          [style.--u]="p.upperKwh"
+        >
+          <div class="range"></div>
+          <div class="expected"></div>
+          <p class="bar-label">{{ p.date | date: 'MMM d' }}</p>
+          <p class="bar-value">{{ p.expectedKwh }} kWh</p>
+        </div>
+      </div>
+      <p class="legend">
+        <span class="dot exp"></span> Expected &nbsp; <span class="dot rng"></span> Range
+      </p>
+    </div>
+  </div>
+</div>
+

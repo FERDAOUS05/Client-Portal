@@ -10,3 +10,16 @@
   --accent-color: #8b5cf6;
 }
 
+:focus-visible {
+  outline: 3px solid rgba(14, 165, 233, 0.6);
+  outline-offset: 3px;
+}
+
+button:focus-visible,
+a:focus-visible,
+select:focus-visible,
+input:focus-visible {
+  outline: 3px solid rgba(14, 165, 233, 0.7);
+  outline-offset: 3px;
+}
+

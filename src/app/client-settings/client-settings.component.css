@@ -1,0 +1,256 @@
+.card {
+  border-radius: 1rem;
+}
+
+.card .card-body {
+  padding: 1.25rem;
+}
+
+.label-text {
+  line-height: 1.4;
+}
+
+.input:focus {
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+}
+
+.hero-bar {
+  background: linear-gradient(90deg, #00c8c8 0%, #0ea5e9 100%);
+  color: #f8fafc;
+  padding: 18px 0;
+  margin: 0 -1rem 24px;
+  box-shadow: 0 6px 18px rgba(14, 165, 233, 0.25);
+}
+
+.hero-content {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.hero-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.2rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+
+.section-hero {
+  animation: fadeInUp 420ms ease;
+}
+
+.section-hero h1 {
+  animation: fadeInUp 520ms ease;
+}
+
+.contact-section {
+  background: transparent;
+  padding: 4px 0 12px;
+}
+
+.form-card {
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+.form-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.form-grid {
+  gap: 12px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.input-flat {
+  width: 100%;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 12px 14px;
+  background: #fff;
+  color: #0f172a;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  min-height: 52px;
+}
+
+.input-flat:focus {
+  outline: none;
+  border-color: #0ea5e9;
+  box-shadow: 0 6px 16px rgba(14, 165, 233, 0.12);
+}
+
+.input-error {
+  border-color: #f43f5e;
+}
+
+.error {
+  color: #f43f5e;
+  font-size: 0.85rem;
+  margin: 0;
+}
+
+.select-flat {
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 8px 12px;
+  background: #fff;
+}
+
+.select-flat select {
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 15px;
+  font-weight: 500;
+  color: #4b5563;
+}
+
+.select-flat select:focus {
+  outline: none;
+  box-shadow: none;
+}
+
+.textarea-flat {
+  width: 100%;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 12px 14px;
+  background: #fff;
+  color: #0f172a;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  resize: vertical;
+  min-height: 140px;
+}
+
+.textarea-flat:focus {
+  outline: none;
+  border-color: #0ea5e9;
+  box-shadow: 0 6px 16px rgba(14, 165, 233, 0.12);
+}
+
+.select-label {
+  display: block;
+  font-weight: 600;
+  color: #0f172a;
+  margin-bottom: 8px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.checklist {
+  padding: 16px;
+}
+
+.btn-accent-flat {
+  background: linear-gradient(135deg, #00c8c8 0%, #0ea5e9 100%);
+  border: none;
+  color: #fff;
+  box-shadow: 0 14px 28px rgba(14, 165, 233, 0.25);
+  border-radius: 12px;
+  min-width: 200px;
+  height: 52px;
+  font-weight: 700;
+}
+
+.btn-accent-flat:hover {
+  filter: brightness(0.97);
+}
+
+.btn-outline-sky {
+  border: 1px solid #0ea5e9;
+  color: #0ea5e9;
+  border-radius: 12px;
+  min-width: 140px;
+  height: 48px;
+  font-weight: 600;
+  background: #fff;
+}
+
+.btn-outline-sky.btn-sm {
+  min-width: 110px;
+  height: 42px;
+}
+
+.btn-outline-sky:hover {
+  background: #e0f2fe;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.contact-tile {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 10px;
+  padding: 18px;
+  border: 1px solid #e2e8f0;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  height: 100%;
+}
+
+.contact-tile:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 32px rgba(14, 165, 233, 0.18);
+}
+
+.icon-box {
+  width: 64px;
+  height: 64px;
+  display: grid;
+  place-items: center;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #00c8c8 0%, #0ea5e9 100%);
+  box-shadow: 0 12px 26px rgba(14, 165, 233, 0.25);
+}
+
+.contact-title {
+  font-weight: 800;
+  font-size: 1.2rem;
+  color: #0f172a;
+}
+
+.contact-sub {
+  color: #334155;
+}
+
+.prefs-box {
+  box-shadow: inset 0 1px 0 rgba(226, 232, 240, 0.7);
+}
+

@@ -1,0 +1,61 @@
+<div class="an-page">
+  <div class="confetti" *ngIf="celebrate">
+    <span *ngFor="let i of [1,2,3,4,5,6,7,8,9,10]"></span>
+  </div>
+  <header class="an-header">
+    <div></div>
+    <button class="btn btn-outline-sky" type="button" (click)="refresh()" aria-label="Refresh anomalies">
+      Refresh
+    </button>
+  </header>
+
+  <div *ngIf="loading" class="state state-loading" aria-live="polite" role="status">Loading anomalies...</div>
+  <div *ngIf="!loading && error" class="state state-error" aria-live="assertive" role="alert">{{ error }}</div>
+
+  <div *ngIf="!loading && !error" class="an-list">
+    <ng-container *ngIf="(items$ | async) as items">
+      <div *ngIf="items.length === 0" class="state state-empty" aria-live="polite" role="status">
+        No anomalies detected recently.
+      </div>
+      <article
+        *ngFor="let an of items"
+        class="an-card"
+        [class.ack]="an.status === 'ack'"
+        [class.dismissed]="an.status === 'dismissed'"
+      >
+        <header class="an-card__head">
+          <div>
+            <span class="sev sev-{{ an.severity }}">{{ an.severity }}</span>
+            <h2>{{ an.title }}</h2>
+          </div>
+          <div class="pill time-pill">Detected: {{ an.detectedAt | date: 'medium' }}</div>
+        </header>
+        <p class="an-desc">{{ an.description }}</p>
+        <div class="an-meta">
+          <span class="pill">Period: {{ an.period }}</span>
+          <span class="pill">Expected: {{ an.expected }}</span>
+          <span class="pill">Actual: {{ an.actual }}</span>
+        </div>
+        <div class="an-actions">
+          <button
+            type="button"
+            class="btn btn-outline-sky"
+            [disabled]="an.status === 'ack'"
+            (click)="acknowledge(an)"
+          >
+            {{ an.status === 'ack' ? 'Acknowledged' : 'Acknowledge' }}
+          </button>
+          <button
+            type="button"
+            class="btn btn-ghost"
+            [disabled]="an.status === 'dismissed'"
+            (click)="dismiss(an)"
+          >
+            {{ an.status === 'dismissed' ? 'Dismissed' : 'Dismiss' }}
+          </button>
+        </div>
+      </article>
+    </ng-container>
+  </div>
+</div>
+

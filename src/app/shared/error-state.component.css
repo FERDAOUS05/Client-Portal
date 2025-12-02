@@ -1,0 +1,47 @@
+.err-card {
+  border: 1px solid #e5eaf1;
+  border-radius: 12px;
+  padding: 10px 12px;
+  background: #fef2f2;
+  color: #991b1b;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  box-shadow: 0 4px 12px rgba(185, 28, 28, 0.08);
+}
+
+.err-content {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.title {
+  margin: 0;
+  font-weight: 800;
+}
+
+.detail {
+  margin: 2px 0 0;
+  color: #b91c1c;
+}
+
+.retry {
+  border: 1px solid #b91c1c;
+  background: #fff;
+  color: #b91c1c;
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: #ef4444;
+  box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.12);
+}
+

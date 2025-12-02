@@ -1,0 +1,33 @@
+<div class="portal-shell">
+  <header class="portal-header" role="banner">
+    <div>
+      <p class="eyebrow">Client Portal</p>
+      <h1>Portal Shell</h1>
+      <p class="muted">Clear header, sidebar, and content area to navigate easily.</p>
+    </div>
+  </header>
+
+  <div class="portal-layout">
+    <nav class="sidebar" aria-label="Portal navigation">
+      <div class="sidebar-title">Navigation</div>
+      <ul>
+        <li
+          *ngFor="let link of sidebarLinks"
+          routerLinkActive="active"
+          [routerLinkActiveOptions]="{ exact: link.exact }"
+        >
+          <a [routerLink]="link.route">
+            <span class="icon">{{ link.icon }}</span>
+            <span>{{ link.label }}</span>
+          </a>
+        </li>
+      </ul>
+      <button class="logout" type="button" (click)="logout()">Logout</button>
+    </nav>
+
+    <main class="portal-content" role="main">
+      <router-outlet></router-outlet>
+    </main>
+  </div>
+</div>
+

@@ -1,0 +1,76 @@
+<div class="uc-page">
+  <header class="uc-header">
+    <div>
+      <p class="eyebrow">Usage Charts</p>
+      <h1>Visualize your energy trends</h1>
+      <p class="subtitle" *ngIf="points.length">Hover or focus dots to see monthly kWh.</p>
+    </div>
+    <button class="btn btn-outline-sky" type="button" (click)="refresh()" aria-label="Refresh usage data">
+      Refresh
+    </button>
+  </header>
+
+  <div *ngIf="loading" class="state state-loading" role="status" aria-live="polite">Loading usage…</div>
+  <div *ngIf="!loading && error" class="state state-error" role="alert" aria-live="assertive">{{ error }}</div>
+
+  <div *ngIf="!loading && !error && points.length" class="uc-card">
+    <div class="uc-chart" role="img" aria-label="Usage over time">
+      <svg viewBox="0 0 100 70" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="ucLine" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#00c8c8" />
+            <stop offset="100%" stop-color="#0ea5e9" />
+          </linearGradient>
+        </defs>
+        <path *ngIf="pathD" [attr.d]="pathD" fill="none" stroke="url(#ucLine)" stroke-width="1.6" />
+        <g *ngFor="let p of points; let i = index">
+          <circle
+            class="dot"
+            [attr.cx]="(100 - 8) / MathRef.max(points.length - 1, 1) * i + 4"
+            [attr.cy]="70 - 6 - ((p.kwh - stats.min) / MathRef.max(stats.max - stats.min, 1)) * (60 - 12)"
+            r="1.7"
+            [class.active]="i === selectedIndex"
+            (mouseenter)="selectPoint(i)"
+            (focus)="selectPoint(i)"
+            tabindex="0"
+            [attr.aria-label]="p.date + ': ' + p.kwh + ' kWh'"
+          ></circle>
+        </g>
+      </svg>
+    </div>
+
+    <div class="uc-legend">
+      <div class="metric">
+        <p class="label">Selected</p>
+        <p class="value">{{ points[selectedIndex].kwh }} kWh</p>
+        <p class="sub">{{ points[selectedIndex].date | date: 'MMM yyyy' }}</p>
+      </div>
+      <div class="metric">
+        <p class="label">Min</p>
+        <p class="value">{{ stats.min }} kWh</p>
+      </div>
+      <div class="metric">
+        <p class="label">Max</p>
+        <p class="value">{{ stats.max }} kWh</p>
+      </div>
+      <div class="metric">
+        <p class="label">Avg</p>
+        <p class="value">{{ stats.avg }} kWh</p>
+      </div>
+    </div>
+
+    <div class="uc-dots">
+      <button
+        *ngFor="let p of points; let i = index"
+        class="pill"
+        [class.active]="i === selectedIndex"
+        (click)="selectPoint(i)"
+        (focus)="selectPoint(i)"
+        type="button"
+      >
+        {{ p.date | date: 'MMM' }}
+      </button>
+    </div>
+  </div>
+</div>
+
