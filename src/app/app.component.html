@@ -1,0 +1,131 @@
+<div class="min-h-screen bg-gradient-to-br from-emerald-50 to-blue-50">
+  <!-- Header -->
+  <header class="navbar bg-base-100 shadow-lg">
+    <div class="flex-1">
+      <a class="btn btn-ghost text-xl font-bold text-emerald-600">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+        </svg>
+        EnergyCheck
+      </a>
+    </div>
+    <div class="flex-none">
+      <ul class="menu menu-horizontal px-1">
+        <li><a>Dashboard</a></li>
+        <li><a>Reports</a></li>
+        <li><a>Settings</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <div class="hero min-h-[calc(100vh-4rem)] bg-transparent">
+    <div class="hero-content text-center">
+      <div class="max-w-4xl">
+        <h1 class="text-6xl font-bold bg-gradient-to-r from-emerald-600 to-blue-600 bg-clip-text text-transparent mb-6">
+          Welcome to EnergyCheck Portal
+        </h1>
+        <p class="text-xl mb-8 text-gray-700">
+          Your comprehensive energy monitoring and reporting platform. Track consumption, analyze trends, and optimize energy usage.
+        </p>
+        
+        <!-- Stats -->
+        <div class="stats stats-vertical lg:stats-horizontal shadow-xl mb-8 bg-white">
+          <div class="stat">
+            <div class="stat-figure text-emerald-600">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" class="inline-block w-8 h-8 stroke-current">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+              </svg>
+            </div>
+            <div class="stat-title">Energy Monitored</div>
+            <div class="stat-value text-emerald-600">1.2M</div>
+            <div class="stat-desc">kWh this month</div>
+          </div>
+          
+          <div class="stat">
+            <div class="stat-figure text-blue-600">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" class="inline-block w-8 h-8 stroke-current">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+              </svg>
+            </div>
+            <div class="stat-title">Active Devices</div>
+            <div class="stat-value text-blue-600">156</div>
+            <div class="stat-desc">↗︎ 12% increase</div>
+          </div>
+          
+          <div class="stat">
+            <div class="stat-figure text-purple-600">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" class="inline-block w-8 h-8 stroke-current">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+              </svg>
+            </div>
+            <div class="stat-title">Cost Savings</div>
+            <div class="stat-value text-purple-600">€4,200</div>
+            <div class="stat-desc">This quarter</div>
+          </div>
+        </div>
+
+        <!-- CTA Buttons -->
+        <div class="flex gap-4 justify-center mb-12">
+          <button class="btn btn-primary btn-lg">
+            Get Started
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+            </svg>
+          </button>
+          <button class="btn btn-outline btn-lg">View Demo</button>
+        </div>
+
+        <!-- Feature Cards -->
+        <div class="grid md:grid-cols-3 gap-6 text-left">
+          <div class="card bg-white shadow-xl hover:shadow-2xl transition-all duration-300 hover:-translate-y-2">
+            <div class="card-body">
+              <div class="text-4xl mb-4">📊</div>
+              <h2 class="card-title text-emerald-600">Real-time Analytics</h2>
+              <p>Monitor your energy consumption in real-time with interactive dashboards and detailed insights.</p>
+            </div>
+          </div>
+
+          <div class="card bg-white shadow-xl hover:shadow-2xl transition-all duration-300 hover:-translate-y-2">
+            <div class="card-body">
+              <div class="text-4xl mb-4">📈</div>
+              <h2 class="card-title text-blue-600">Smart Reports</h2>
+              <p>Generate comprehensive reports with AI-powered recommendations for energy optimization.</p>
+            </div>
+          </div>
+
+          <div class="card bg-white shadow-xl hover:shadow-2xl transition-all duration-300 hover:-translate-y-2">
+            <div class="card-body">
+              <div class="text-4xl mb-4">🔔</div>
+              <h2 class="card-title text-purple-600">Alerts & Notifications</h2>
+              <p>Stay informed with customizable alerts for unusual consumption patterns and anomalies.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer footer-center p-10 bg-base-100 text-base-content mt-12">
+    <aside>
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+      </svg>
+      <p class="font-bold text-lg">
+        EnergyCheck Portal
+      </p> 
+      <p>Energy monitoring and optimization platform</p>
+      <p class="text-sm text-gray-500">Built with Angular 19, TailwindCSS & DaisyUI</p>
+    </aside> 
+    <nav>
+      <div class="grid grid-flow-col gap-4">
+        <a class="link link-hover">About</a> 
+        <a class="link link-hover">Contact</a> 
+        <a class="link link-hover">Privacy Policy</a>
+      </div>
+    </nav>
+  </footer>
+</div>
+
+<router-outlet />
