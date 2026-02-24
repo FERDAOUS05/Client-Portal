@@ -12,39 +12,53 @@
   font-size: 1.3rem;
   font-weight: 800;
   letter-spacing: -0.01em;
+  color: var(--color-primary-dark);
 }
 
 .eyebrow {
   text-transform: uppercase;
   letter-spacing: 0.05em;
   font-size: 0.75rem;
-  color: #0ea5e9;
+  color: var(--color-primary);
   margin: 0;
   font-weight: 700;
 }
 
 .subtitle {
   margin: 0;
-  color: #475569;
+  color: var(--color-primary-dark);
+}
+
+.file-label,
+.file-name,
+.doc-name {
+  color: var(--color-primary-dark);
+}
+
+.btn-accent {
+  color: var(--color-text-light);
 }
 
 .doc-card {
-  border: 1px solid #e2e8f0;
-  border-radius: 12px;
-  padding: 14px;
-  background: #fff;
-  box-shadow: 0 8px 18px rgba(15, 23, 42, 0.05);
+  border: 1px solid color-mix(in srgb, var(--color-success) 24%, var(--color-neutral-200));
+  border-radius: 14px;
+  padding: 18px 18px 16px;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--color-success) 12%, var(--color-surface)) 0%,
+    var(--color-surface) 94%
+  );
+  box-shadow: 0 12px 24px color-mix(in srgb, var(--color-text-dark) 6%, transparent);
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 16px;
 }
 
 .doc-upload {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  align-items: flex-end;
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 16px;
+  align-items: end;
 }
 
 .file-field {
@@ -52,53 +66,66 @@
   min-width: 240px;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 8px;
 }
 
 .file-label {
   font-weight: 700;
-  color: #0f172a;
+  color: var(--color-text-dark);
 }
 
 .file-name {
   margin: 0;
   font-weight: 600;
-  color: #0f172a;
+  color: var(--color-text-dark);
 }
 
 .file-name.muted {
-  color: #64748b;
+  color: var(--color-neutral-600);
   font-weight: 500;
 }
 
 .hint {
   margin: 0;
-  color: #64748b;
+  color: var(--color-neutral-600);
   font-size: 0.9rem;
 }
 
 input[type='file'] {
-  border: 1px solid #e2e8f0;
-  border-radius: 10px;
-  padding: 10px;
-  background: #fff;
+  border: 1px solid color-mix(in srgb, var(--color-success) 26%, var(--color-neutral-200));
+  border-radius: 12px;
+  padding: 12px 14px;
+  background: var(--color-surface);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+input[type='file']:focus {
+  outline: none;
+  border-color: color-mix(in srgb, var(--color-success) 45%, var(--color-primary));
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-success) 25%, transparent);
 }
 
 .btn-accent {
-  border: 1px solid #0ea5e9;
-  background: linear-gradient(90deg, #00c8c8 0%, #0ea5e9 100%);
-  color: #fff;
-  border-radius: 10px;
-  padding: 10px 16px;
+  border: 1px solid var(--color-primary);
+  background: linear-gradient(90deg, var(--color-primary-light) 0%, var(--color-primary) 100%);
+  color: var(--color-text-light);
+  border-radius: 12px;
+  padding: 12px 18px;
   font-weight: 700;
   cursor: pointer;
   transition: transform 0.12s ease, box-shadow 0.12s ease;
   letter-spacing: 0.01em;
+  min-width: 110px;
 }
 
 .btn-accent:hover {
-  box-shadow: 0 10px 18px rgba(14, 165, 233, 0.2);
+  box-shadow: 0 10px 18px color-mix(in srgb, var(--color-primary) 20%, transparent);
   transform: translateY(-1px);
+}
+
+.upload-actions {
+  display: flex;
+  align-items: flex-end;
 }
 
 .doc-list {
@@ -112,9 +139,10 @@ input[type='file'] {
   justify-content: space-between;
   gap: 10px;
   align-items: center;
-  padding: 10px;
-  border: 1px solid #e2e8f0;
-  border-radius: 10px;
+  padding: 12px;
+  border: 1px solid color-mix(in srgb, var(--color-success) 22%, var(--color-neutral-200));
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--color-success) 8%, var(--color-surface));
 }
 
 .doc-meta {
@@ -126,12 +154,12 @@ input[type='file'] {
 .doc-name {
   margin: 0;
   font-weight: 700;
-  color: #0f172a;
+  color: var(--color-text-dark);
 }
 
 .doc-sub {
   margin: 0;
-  color: #6b7280;
+  color: var(--color-neutral-600);
   font-size: 0.9rem;
 }
 
@@ -142,12 +170,12 @@ input[type='file'] {
 }
 
 .pill {
-  background: #f1f5f9;
-  border: 1px solid #e2e8f0;
-  border-radius: 8px;
-  padding: 6px 10px;
+  background: color-mix(in srgb, var(--color-success) 14%, var(--color-surface));
+  border: 1px solid color-mix(in srgb, var(--color-success) 26%, var(--color-neutral-200));
+  border-radius: 10px;
+  padding: 7px 12px;
   cursor: pointer;
-  font-weight: 600;
+  font-weight: 700;
   transition: transform 0.1s ease, box-shadow 0.1s ease;
 }
 
@@ -157,24 +185,27 @@ input[type='file'] {
 }
 
 .pill.danger {
-  color: #b91c1c;
-  border-color: #fecdd3;
-  background: #fff1f2;
+  color: var(--color-error);
+  border-color: color-mix(in srgb, var(--color-error) 30%, var(--color-surface));
+  background: color-mix(in srgb, var(--color-error) 12%, var(--color-surface));
 }
 
 .state {
   padding: 10px;
   border-radius: 10px;
-  border: 1px solid #e2e8f0;
+  border: 1px solid color-mix(in srgb, var(--color-success) 22%, var(--color-neutral-200));
+  background: color-mix(in srgb, var(--color-success) 8%, var(--color-surface));
 }
 
 .state.success {
-  background: #f0fdf4;
-  color: #166534;
-  border-color: #bbf7d0;
+  background: color-mix(in srgb, var(--color-success) 14%, var(--color-surface));
+  color: var(--color-secondary-dark);
+  border-color: color-mix(in srgb, var(--color-success) 35%, var(--color-surface));
 }
 
 .state.muted {
-  color: #475569;
+  color: var(--color-neutral-600);
 }
+
+
 

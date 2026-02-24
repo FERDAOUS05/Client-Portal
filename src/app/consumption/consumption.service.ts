@@ -60,3 +60,5 @@ const MOCK_FORECAST: ConsumptionForecast = {
   ],
 };
 
+
+

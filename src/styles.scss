@@ -1,0 +1,40 @@
+@use "./styles/theme" as *;
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-primary: #{$color-primary};
+  --color-primary-light: #{$color-primary-light};
+  --color-primary-dark: #{$color-primary-dark};
+  --color-secondary: #{$color-secondary};
+  --color-secondary-light: #{$color-secondary-light};
+  --color-secondary-dark: #{$color-secondary-dark};
+  --color-accent: #{$color-accent};
+  --color-surface: #{$color-surface};
+  --color-background: #{$color-background};
+  --color-text-dark: #{$color-text-dark};
+  --color-text-light: #{$color-text-light};
+  --color-neutral-100: #{$color-neutral-100};
+  --color-neutral-200: #{$color-neutral-200};
+  --color-neutral-400: #{$color-neutral-400};
+  --color-neutral-600: #{$color-neutral-600};
+  --color-neutral-800: #{$color-neutral-800};
+  --color-neutral-900: #{$color-neutral-900};
+  --color-success: #{$color-success};
+  --color-warning: #{$color-warning};
+  --color-error: #{$color-error};
+}
+
+:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--color-primary) 70%, transparent);
+  outline-offset: 3px;
+}
+
+button:focus-visible,
+a:focus-visible,
+select:focus-visible,
+input:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--color-primary) 80%, transparent);
+  outline-offset: 3px;
+}

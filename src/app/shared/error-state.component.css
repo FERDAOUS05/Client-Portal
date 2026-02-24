@@ -1,9 +1,9 @@
 .err-card {
-  border: 1px solid #e5eaf1;
+  border: 1px solid var(--color-neutral-200);
   border-radius: 12px;
   padding: 10px 12px;
-  background: #fef2f2;
-  color: #991b1b;
+  background: color-mix(in srgb, var(--color-error) 12%, var(--color-surface));
+  color: color-mix(in srgb, var(--color-error) 85%, var(--color-text-dark));
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -24,13 +24,13 @@
 
 .detail {
   margin: 2px 0 0;
-  color: #b91c1c;
+  color: var(--color-error);
 }
 
 .retry {
-  border: 1px solid #b91c1c;
-  background: #fff;
-  color: #b91c1c;
+  border: 1px solid var(--color-error);
+  background: var(--color-surface);
+  color: var(--color-error);
   border-radius: 8px;
   padding: 6px 10px;
   font-weight: 700;
@@ -41,7 +41,9 @@
   width: 10px;
   height: 10px;
   border-radius: 999px;
-  background: #ef4444;
-  box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.12);
+  background: var(--color-error);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-error) 12%, transparent);
 }
+
+
 

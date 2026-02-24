@@ -11,15 +11,15 @@
 }
 
 .input:focus {
-  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-primary) 15%, transparent);
 }
 
 .hero-bar {
-  background: linear-gradient(90deg, #00c8c8 0%, #0ea5e9 100%);
-  color: #f8fafc;
+  background: linear-gradient(90deg, var(--color-primary-light) 0%, var(--color-primary) 100%);
+  color: var(--color-text-light);
   padding: 18px 0;
   margin: 0 -1rem 24px;
-  box-shadow: 0 6px 18px rgba(14, 165, 233, 0.25);
+  box-shadow: 0 6px 18px color-mix(in srgb, var(--color-primary) 25%, transparent);
 }
 
 .hero-content {
@@ -78,36 +78,36 @@
 
 .input-flat {
   width: 100%;
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--color-neutral-200);
   border-radius: 12px;
   padding: 12px 14px;
-  background: #fff;
-  color: #0f172a;
+  background: var(--color-surface);
+  color: var(--color-text-dark);
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
   min-height: 52px;
 }
 
 .input-flat:focus {
   outline: none;
-  border-color: #0ea5e9;
-  box-shadow: 0 6px 16px rgba(14, 165, 233, 0.12);
+  border-color: var(--color-primary);
+  box-shadow: 0 6px 16px color-mix(in srgb, var(--color-primary) 12%, transparent);
 }
 
 .input-error {
-  border-color: #f43f5e;
+  border-color: var(--color-error);
 }
 
 .error {
-  color: #f43f5e;
+  color: var(--color-error);
   font-size: 0.85rem;
   margin: 0;
 }
 
 .select-flat {
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--color-neutral-200);
   border-radius: 12px;
   padding: 8px 12px;
-  background: #fff;
+  background: var(--color-surface);
 }
 
 .select-flat select {
@@ -117,7 +117,7 @@
   background: transparent;
   font-size: 15px;
   font-weight: 500;
-  color: #4b5563;
+  color: var(--color-neutral-600);
 }
 
 .select-flat select:focus {
@@ -127,11 +127,11 @@
 
 .textarea-flat {
   width: 100%;
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--color-neutral-200);
   border-radius: 12px;
   padding: 12px 14px;
-  background: #fff;
-  color: #0f172a;
+  background: var(--color-surface);
+  color: var(--color-text-dark);
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
   resize: vertical;
   min-height: 140px;
@@ -139,14 +139,14 @@
 
 .textarea-flat:focus {
   outline: none;
-  border-color: #0ea5e9;
-  box-shadow: 0 6px 16px rgba(14, 165, 233, 0.12);
+  border-color: var(--color-primary);
+  box-shadow: 0 6px 16px color-mix(in srgb, var(--color-primary) 12%, transparent);
 }
 
 .select-label {
   display: block;
   font-weight: 600;
-  color: #0f172a;
+  color: var(--color-text-dark);
   margin-bottom: 8px;
 }
 
@@ -167,10 +167,10 @@
 }
 
 .btn-accent-flat {
-  background: linear-gradient(135deg, #00c8c8 0%, #0ea5e9 100%);
+  background: linear-gradient(135deg, var(--color-primary-light) 0%, var(--color-primary) 100%);
   border: none;
-  color: #fff;
-  box-shadow: 0 14px 28px rgba(14, 165, 233, 0.25);
+  color: var(--color-text-light);
+  box-shadow: 0 14px 28px color-mix(in srgb, var(--color-primary) 25%, transparent);
   border-radius: 12px;
   min-width: 200px;
   height: 52px;
@@ -182,13 +182,13 @@
 }
 
 .btn-outline-sky {
-  border: 1px solid #0ea5e9;
-  color: #0ea5e9;
+  border: 1px solid var(--color-primary);
+  color: var(--color-primary);
   border-radius: 12px;
   min-width: 140px;
   height: 48px;
   font-weight: 600;
-  background: #fff;
+  background: var(--color-surface);
 }
 
 .btn-outline-sky.btn-sm {
@@ -197,7 +197,7 @@
 }
 
 .btn-outline-sky:hover {
-  background: #e0f2fe;
+  background: color-mix(in srgb, var(--color-primary) 14%, var(--color-surface));
 }
 
 @keyframes fadeInUp {
@@ -217,9 +217,9 @@
   justify-content: flex-start;
   gap: 10px;
   padding: 18px;
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--color-neutral-200);
   border-radius: 18px;
-  background: #fff;
+  background: var(--color-surface);
   box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
   height: 100%;
@@ -227,7 +227,7 @@
 
 .contact-tile:hover {
   transform: translateY(-6px);
-  box-shadow: 0 18px 32px rgba(14, 165, 233, 0.18);
+  box-shadow: 0 18px 32px color-mix(in srgb, var(--color-primary) 18%, transparent);
 }
 
 .icon-box {
@@ -236,18 +236,18 @@
   display: grid;
   place-items: center;
   border-radius: 16px;
-  background: linear-gradient(135deg, #00c8c8 0%, #0ea5e9 100%);
-  box-shadow: 0 12px 26px rgba(14, 165, 233, 0.25);
+  background: linear-gradient(135deg, var(--color-primary-light) 0%, var(--color-primary) 100%);
+  box-shadow: 0 12px 26px color-mix(in srgb, var(--color-primary) 25%, transparent);
 }
 
 .contact-title {
   font-weight: 800;
   font-size: 1.2rem;
-  color: #0f172a;
+  color: var(--color-text-dark);
 }
 
 .contact-sub {
-  color: #334155;
+  color: var(--color-neutral-800);
 }
 
 .prefs-box {

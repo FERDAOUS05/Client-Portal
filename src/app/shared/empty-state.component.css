@@ -1,12 +1,12 @@
 .empty-card {
-  border: 1px dashed #e2e8f0;
+  border: 1px dashed var(--color-neutral-200);
   border-radius: 12px;
   padding: 12px;
-  background: #f8fafc;
+  background: var(--color-neutral-100);
   display: flex;
   align-items: center;
   gap: 10px;
-  color: #475569;
+  color: var(--color-neutral-600);
 }
 
 .icon {
@@ -16,11 +16,13 @@
 .title {
   margin: 0;
   font-weight: 800;
-  color: #0f172a;
+  color: var(--color-text-dark);
 }
 
 .muted {
   margin: 2px 0 0;
-  color: #475569;
+  color: var(--color-neutral-600);
 }
+
+
 

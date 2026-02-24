@@ -25,15 +25,17 @@
         </ng-template>
         <p class="hint">Max size 5 MB • Types: pdf, doc, docx, xls, xlsx, csv, png, jpg</p>
       </div>
-      <button
-        class="btn btn-accent"
-        type="button"
-        (click)="upload()"
-        [disabled]="busy"
-        aria-label="Upload selected file"
-      >
-        {{ busy ? 'Uploading…' : 'Upload' }}
-      </button>
+      <div class="upload-actions">
+        <button
+          class="btn btn-accent"
+          type="button"
+          (click)="upload()"
+          [disabled]="busy"
+          aria-label="Upload selected file"
+        >
+          {{ busy ? 'Uploading…' : 'Upload' }}
+        </button>
+      </div>
     </div>
 
     <div class="state" *ngIf="error" role="alert" aria-live="assertive">

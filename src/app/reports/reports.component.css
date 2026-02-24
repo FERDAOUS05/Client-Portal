@@ -15,7 +15,7 @@
   position: relative;
   padding-bottom: 6px;
   animation: fadeUp 240ms ease;
-  color: #0b1d31;
+  color: var(--color-text-dark);
 }
 
 .rp-header h1::after {
@@ -25,7 +25,7 @@
   bottom: 0;
   height: 3px;
   width: 100%;
-  background: linear-gradient(90deg, #00c8c8 0%, #0ea5e9 50%, #22c55e 100%);
+  background: linear-gradient(90deg, var(--color-primary-light) 0%, var(--color-primary) 50%, var(--color-success) 100%);
   border-radius: 999px;
   transform: scaleX(0);
   transform-origin: left;
@@ -37,18 +37,22 @@
   text-transform: uppercase;
   letter-spacing: 0.05em;
   font-size: 0.75rem;
-  color: #0ea5e9;
+  color: var(--color-primary);
   margin: 0;
   animation: fadeUp 200ms ease;
   font-weight: 700;
 }
 
 .rp-form {
-  border: 1px solid #e2e8f0;
-  border-radius: 12px;
-  padding: 12px;
-  background: #fff;
-  box-shadow: 0 8px 18px rgba(15, 23, 42, 0.05);
+  border: 1px solid color-mix(in srgb, var(--color-success) 28%, var(--color-neutral-200));
+  border-radius: 14px;
+  padding: 14px;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--color-success) 10%, var(--color-surface)) 0%,
+    var(--color-surface) 90%
+  );
+  box-shadow: 0 10px 22px color-mix(in srgb, var(--color-text-dark) 6%, transparent);
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -70,7 +74,7 @@
 
 .field input,
 .field select {
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--color-neutral-200);
   border-radius: 10px;
   padding: 10px 12px;
   font-size: 0.95rem;
@@ -80,8 +84,8 @@
 .field input:focus,
 .field select:focus {
   outline: none;
-  border-color: #0ea5e9;
-  box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.15);
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-primary) 15%, transparent);
 }
 
 .actions {
@@ -90,9 +94,9 @@
 }
 
 .btn {
-  border: 1px solid #0ea5e9;
-  background: linear-gradient(90deg, #00c8c8 0%, #0ea5e9 100%);
-  color: #fff;
+  border: 1px solid var(--color-primary);
+  background: linear-gradient(90deg, var(--color-primary-light) 0%, var(--color-primary) 100%);
+  color: var(--color-text-light);
   border-radius: 10px;
   padding: 10px 16px;
   font-weight: 700;
@@ -104,13 +108,13 @@
 }
 
 .btn:hover {
-  box-shadow: 0 10px 18px rgba(14, 165, 233, 0.2);
+  box-shadow: 0 10px 18px color-mix(in srgb, var(--color-primary) 20%, transparent);
   transform: translateY(-1px);
   background-position: 100% 0;
 }
 
 .sparkle {
-  color: #22c55e;
+  color: var(--color-success);
   font-weight: 700;
   margin-left: 6px;
   display: inline-block;
@@ -155,17 +159,17 @@
 .state {
   padding: 12px;
   border-radius: 8px;
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--color-neutral-200);
 }
 
 .state-error {
-  background: #fef2f2;
-  color: #b91c1c;
+  background: color-mix(in srgb, var(--color-error) 12%, var(--color-surface));
+  color: var(--color-error);
 }
 
 .state-success {
-  background: #f0fdf4;
-  color: #166534;
+  background: color-mix(in srgb, var(--color-success) 14%, var(--color-surface));
+  color: var(--color-secondary-dark);
 }
 
 .filters-bar {
@@ -176,12 +180,12 @@
 }
 
 .pill {
-  background: #f1f5f9;
-  border: 1px solid #e2e8f0;
+  background: color-mix(in srgb, var(--color-success) 14%, var(--color-surface));
+  border: 1px solid color-mix(in srgb, var(--color-success) 26%, var(--color-neutral-200));
   border-radius: 999px;
   padding: 6px 12px;
   font-weight: 600;
-  color: #0f172a;
+  color: var(--color-text-dark);
   display: inline-flex;
   gap: 6px;
   align-items: center;
@@ -189,8 +193,8 @@
 
 .pill.clear {
   cursor: pointer;
-  background: #fff;
-  border-color: #e2e8f0;
+  background: var(--color-surface);
+  border-color: var(--color-neutral-200);
   transition: box-shadow 0.12s ease, transform 0.12s ease;
 }
 

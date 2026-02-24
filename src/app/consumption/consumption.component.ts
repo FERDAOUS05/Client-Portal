@@ -56,3 +56,5 @@ export class ConsumptionComponent implements OnInit {
   }
 }
 
+
+
